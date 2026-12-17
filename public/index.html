@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6fa">
+    <title>Мои задачи — личный трекер</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="shell topbar-inner">
+            <a class="brand" href="/" aria-label="Мои задачи — главная"><span class="brand-icon" aria-hidden="true">✓</span> Мои задачи</a>
+            <button type="button" class="secondary" id="theme-button" aria-label="Переключить цветовую тему" aria-pressed="false">Тёмная тема</button>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="intro" aria-labelledby="page-title">
+            <div><p class="eyebrow">ЛИЧНЫЙ ТРЕКЕР</p><h1 id="page-title">Планируй свой день</h1><p class="muted">Управляй задачами, расставляй приоритеты и отслеживай результат.</p></div>
+            <button type="button" class="primary" id="add-task" aria-label="Добавить новую задачу">+ Новая задача</button>
+        </section>
+        <section class="overview" aria-labelledby="overview-title">
+            <div class="progress-card"><div class="progress-top"><h2 id="overview-title">Общий прогресс</h2><strong id="percent">0%</strong></div><progress id="progress" value="0" max="100" aria-label="Процент выполненных задач"></progress><p id="progress-text" class="muted">Выполнено 0 из 0 задач</p></div>
+            <div class="stat"><span>Ожидают</span><strong id="pending-count">0</strong></div>
+            <div class="stat"><span>В работе</span><strong id="active-count">0</strong></div>
+            <div class="stat"><span>Выполнено</span><strong id="done-count">0</strong></div>
+        </section>
+        <section aria-labelledby="list-title" class="task-section">
+            <div class="section-heading"><h2 id="list-title">Список задач</h2><span id="visible-count" class="muted"></span></div>
+            <div class="filters" aria-label="Фильтры задач">
+                <label>Статус<select id="filter-status"><option value="">Все статусы</option><option value="pending">Ожидает</option><option value="in_progress">В работе</option><option value="done">Выполнено</option></select></label>
+                <label>Приоритет<select id="filter-priority"><option value="">Все приоритеты</option><option value="low">Низкий</option><option value="medium">Средний</option><option value="high">Высокий</option></select></label>
+                <label>Дата создания<select id="filter-sort"><option value="desc">Сначала новые</option><option value="asc">Сначала старые</option></select></label>
+                <button type="button" class="secondary" id="reset-filters" aria-label="Сбросить фильтры">Сбросить</button>
+            </div>
+            <p id="notice" role="status" aria-live="polite" class="notice" hidden></p>
+            <p id="error" role="alert" class="error" hidden></p>
+            <button id="retry" type="button" class="secondary" hidden>Повторить загрузку</button>
+            <p id="empty" class="empty" hidden></p>
+            <ul id="task-list" class="task-list" aria-label="Задачи" aria-busy="false"></ul>
+        </section>
+    </main>
+    <footer class="shell footer">Веб-технологии · Лабораторная №8 · Вариант 1</footer>
+    <dialog id="task-dialog" aria-labelledby="dialog-title">
+        <form id="task-form">
+            <div class="dialog-header"><h2 id="dialog-title">Новая задача</h2><button class="icon-button" id="close-dialog" type="button" aria-label="Закрыть окно">×</button></div>
+            <label for="title">Название *</label><input id="title" name="title" required maxlength="120" placeholder="Что нужно сделать?" autofocus>
+            <label for="description">Описание</label><textarea id="description" name="description" rows="4" maxlength="2000" placeholder="Дополнительные детали"></textarea>
+            <div class="form-grid">
+                <label>Приоритет<select name="priority" required><option value="low">Низкий</option><option value="medium" selected>Средний</option><option value="high">Высокий</option></select></label>
+                <label>Статус<select name="status" required><option value="pending">Ожидает</option><option value="in_progress">В работе</option><option value="done">Выполнено</option></select></label>
+            </div>
+            <p id="form-error" role="alert" class="error" hidden></p>
+            <div class="dialog-actions"><button type="button" class="secondary" id="cancel-dialog" aria-label="Отменить редактирование">Отмена</button><button type="submit" class="primary" id="save-task" aria-label="Сохранить задачу">Сохранить</button></div>
+        </form>
+    </dialog>
+    <template id="task-template"><li class="task"><article><div class="task-content"><div class="tags"><span class="priority-tag"></span><span class="status-tag"></span></div><h3></h3><p class="description"></p><time></time></div><div class="task-actions"><button type="button" class="secondary edit">Изменить</button><button type="button" class="secondary complete">Выполнить</button><button type="button" class="danger delete">Удалить</button></div></article></li></template>
+</body>
+</html>
