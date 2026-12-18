@@ -14,7 +14,6 @@ function showMessage(element, message = '') {
     element.hidden = !message;
 }
 
-// Единая функция обращения к REST API, включая обработку ошибок HTTP.
 async function api(url, method = 'GET', body) {
     let response;
     try {
@@ -92,7 +91,6 @@ async function loadTasks() {
     $('retry').hidden = true;
     try {
         const [tasks, stats] = await Promise.all([api(`/api/tasks?${getQuery()}`), api('/api/tasks/stats')]);
-        // Не отображаем устаревший результат при быстром переключении фильтров.
         if (version !== loadVersion) return;
         renderTasks(tasks);
         renderStats(stats);
@@ -151,7 +149,6 @@ form.addEventListener('submit', async (event) => {
     }
 });
 
-// Общий механизм для быстрых действий, чтобы не дублировать обработку ошибок.
 async function mutate(action, message) {
     if (mutating || saving) return;
     mutating = true;
@@ -190,18 +187,17 @@ $('reset-filters').addEventListener('click', () => {
 });
 $('retry').addEventListener('click', loadTasks);
 
-// Как в предыдущей работе, сохраняем только настройку темы в localStorage.
 function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
     $('theme-button').textContent = theme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
     $('theme-button').setAttribute('aria-pressed', String(theme === 'dark'));
 }
 let initialTheme = 'light';
-try { if (localStorage.getItem('theme') === 'dark') initialTheme = 'dark'; } catch { /* хранилище недоступно */ }
+try { if (localStorage.getItem('theme') === 'dark') initialTheme = 'dark'; } catch {  }
 applyTheme(initialTheme);
 $('theme-button').addEventListener('click', () => {
     const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     applyTheme(theme);
-    try { localStorage.setItem('theme', theme); } catch { /* тема всё равно переключится */ }
+    try { localStorage.setItem('theme', theme); } catch {  }
 });
 loadTasks();

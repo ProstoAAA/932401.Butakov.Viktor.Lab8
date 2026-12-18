@@ -10,7 +10,6 @@ function createTasksRouter(store) {
     });
     router.get('/stats', (req, res) => res.json(store.getStats()));
 
-    // Общая проверка идентификатора для просмотра, изменения и удаления.
     router.param('id', (req, res, next, value) => {
         const id = Number(value);
         if (!/^\d+$/.test(value) || !Number.isSafeInteger(id) || id < 1)

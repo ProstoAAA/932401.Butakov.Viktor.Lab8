@@ -32,7 +32,6 @@ test('HTTP: CRUD, фильтрация, ошибки 400/404/500, статиче
         assert.equal((await request(url)).status, 404);
         assert.equal((await request(url, 'PUT', task)).status, 404);
         assert.equal((await request(url, 'DELETE')).status, 404);
-        // Имитация отказа БД для проверки общего обработчика ошибок.
         const original = store.listTasks;
         store.listTasks = () => { throw new Error('Test database failure'); };
         try { assert.equal((await request('/api/tasks')).status, 500); }
